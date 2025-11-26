@@ -1,0 +1,239 @@
+{
+    "service_order_checklist": {
+        "equipment_types": [
+            {
+                "id": 1,
+                "service_order_number": "OS-2024-001",
+                "issue_date": "2024-01-15",
+                "expected_delivery_date": "2024-01-22",
+                "status": "aguardando_aprovacao",
+                "priority": "media",
+                "name": "Smartphone",
+                "common_defects": [
+                    "Não liga",
+                    "Tela quebrada",
+                    "Tela com manchas ",
+                    "Bateria descarregando rápido",
+                    "Não carrega",
+                    "Alto-falante baixo",
+                    "Microfone não funciona",
+                    "Câmera traseira com defeito",
+                    "Câmera frontal com defeito",
+                    "Sinal fraco ou instável",
+                    "Wi-Fi não conecta",
+                    "Bluetooth não funciona",
+                    "Botão power com falha",
+                    "Botões de volume com falha",
+                    "Vibração não funciona",
+                    "Superaquecimento",
+                    "Travamentos ou reinícios",
+                    "Problema de software",
+                    "Oxidação",
+                    "Entrada de fone com defeito",
+                    "Chip SIM não reconhecido",
+                    "Outro (descrever)"
+                ],
+                "accessories": [
+                    "Carregador original",
+                    "Cabo USB",
+                    "Caixa original",
+                    "Fones de ouvido",
+                    "Capa",
+                    "Película",
+                    "Cartão SIM",
+                    "Cartão de memória",
+                    "Sem acessórios"
+                ],
+                "physical_condition": [
+                    "Sem riscos ou marcas",
+                    "Riscos leves",
+                    "Riscos profundos",
+                    "Amassados",
+                    "Oxidação visível",
+                    "Partes quebradas",
+                    "Sinais de queda com abertura",
+                    "Sinais de dano por líquido"
+                ],
+                "tests_performed": [
+                    "Teste de ligar",
+                    "Teste de carregamento",
+                    "Teste de toque",
+                    "Teste de áudio (alto-falante e microfone)",
+                    "Teste de câmera (frontal e traseira)",
+                    "Teste de Wi-Fi e Bluetooth",
+                    "Teste de sinal",
+                    "Teste de sensores",
+                    "Teste de vibração",
+                    "Teste de botões físicos"
+                ]
+            },
+            {
+                "id": 2,
+                "service_order_number": "OS-2025-002",
+                "issue_date": "2024-02-15",
+                "expected_delivery_date": "2024-03-22",
+                "status": "aguardando_aprovacao",
+                "priority": "media",
+                "name": "Tablet",
+                "common_defects": [
+                    "Não liga",
+                    "Tela quebrada",
+                    "Toque sem resposta",
+                    "Bateria não carrega",
+                    "Porta de carregamento danificada",
+                    "Sem som nos alto-falantes",
+                    "Falha no microfone",
+                    "Câmera não funciona",
+                    "Problemas no Wi-Fi",
+                    "Bluetooth não funciona",
+                    "Superaquecimento",
+                    "Travamentos ",
+                    "Dano por líquido",
+                    "Botões físicos com falha",
+                    "Tela com manchas",
+                    "Caneta touch",
+                    "Outro (descrever)"
+                ],
+                "accessories": [
+                    "Carregador original",
+                    "Cabo USB",
+                    "Caixa original",
+                    "Caneta Stylus",
+                    "Teclado acoplado",
+                    "Capa protetora",
+                    "Película",
+                    "Sem acessórios"
+                ],
+                "physical_condition": [
+                    "Condição perfeita",
+                    "Riscos leves",
+                    "Riscos profundos",
+                    "Amassados nas bordas",
+                    "Tela trincada (toque funcional)",
+                    "Oxidação nas portas",
+                    "Sinais de dano por líquido"
+                ]
+            },
+            {
+                "id": 3,
+                "service_order_number": "OS-2025-003",
+                "issue_date": "2024-03-15",
+                "expected_delivery_date": "2024-03-22",
+                "status": "aguardando_aprovacao",
+                "priority": "media",
+                "name": "Notebook",
+                "common_defects": [
+                    "Não liga",
+                    "Tela quebrada ou com linhas",
+                    "Teclas não funcionam",
+                    "Touchpad sem resposta",
+                    "Bateria não carrega",
+                    "Problema no conector de energia",
+                    "Superaquecimento",
+                    "Cooler parado ou ruidoso",
+                    "Sem vídeo",
+                    "HD/SSD não reconhecido",
+                    "Tela azul (BSOD)",
+                    "Wi-Fi não conecta",
+                    "Bluetooth com falha",
+                    "Portas USB sem funcionamento",
+                    "Dobradiças quebradas",
+                    "Dano por líquido",
+                    "Falha na memória RAM",
+                    "Problema na placa mãe",
+                    "Outro (descrever)"
+                ],
+                "accessories": [
+                    "Fonte de energia original",
+                    "Mochila",
+                    "Mouse",
+                    "Caixa original",
+                    "Sem acessórios"
+                ],
+                "physical_condition": [
+                    "Como novo",
+                    "Riscos leves",
+                    "Riscos fortes ou amassados",
+                    "Dobradiças soltas",
+                    "Teclas faltando ou gastas",
+                    "Sinais de dano por líquido",
+                    "Faltando parafusos"
+                ],
+                "tests_performed": [
+                    "Teste de inicialização",
+                    "Teste de saúde da bateria",
+                    "Teste de teclado e touchpad",
+                    "Teste de vídeo",
+                    "Teste de áudio",
+                    "Teste de Wi-Fi e Bluetooth",
+                    "Teste de portas USB",
+                    "Teste de leitura e gravação",
+                    "Teste de estresse (temperatura CPU/GPU)"
+                ]
+            },
+            {
+                "id": 4,
+                "service_order_number": "OS-2025-004",
+                "issue_date": "2025-04-15",
+                "expected_delivery_date": "2025-04-12",
+                "status": "aguardando_aprovacao",
+                "priority": "media",
+                "name": "Television",
+                "common_defects": [
+                    "Não liga",
+                    "Tela totalmente escura",
+                    "Linhas verticais ou horizontais",
+                    "Manchas ou burn-in",
+                    "Sem áudio",
+                    "Áudio distorcido",
+                    "Controle remoto não funciona",
+                    "Wi-Fi não conecta",
+                    "Aplicativos Smart travando",
+                    "Imagem duplicada / sombra",
+                    "Falha na retroiluminação",
+                    "Vazamento de luz nas bordas",
+                    "Painel quebrado",
+                    "Falha na placa T-Con",
+                    "Falha na placa principal",
+                    "Falha na fonte",
+                    "Oxidação por umidade",
+                    "Outro (descrever)"
+                ],
+                "accessories": [
+                    "Controle remoto original",
+                    "Cabo de energia",
+                    "Suporte de parede",
+                    "Base / pedestal",
+                    "Sem acessórios"
+                ],
+                "physical_condition": [
+                    "Sem marcas",
+                    "Riscos leves na tela",
+                    "Tela trincada",
+                    "Tampa traseira danificada",
+                    "Botões frontais com defeito",
+                    "Portas HDMI danificadas"
+                ],
+                "tests_performed": [
+                    "Teste de qualidade de imagem",
+                    "Teste de áudio",
+                    "Teste de entradas HDMI",
+                    "Teste Smart e Wi-Fi",
+                    "Teste de uniformidade da retroiluminação",
+                    "Teste de burn-in"
+                ]
+            }
+        ],
+        "general_status": [
+            "Aguardando diagnóstico",
+            "Diagnóstico concluído",
+            "Aguardando aprovação do cliente",
+            "Aprovado",
+            "Em reparo",
+            "Aguardando peças",
+            "Reparo concluído",
+            "Pronto para retirada",
+            "Entregue"
+        ]
+    }
+}
