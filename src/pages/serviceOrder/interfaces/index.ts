@@ -1,4 +1,5 @@
 export interface IServiceOrderProps {
+  id?: string;
   service_order_number: string;
   issue_date: number;
   expected_delivery_date: string;
@@ -9,6 +10,7 @@ export interface IServiceOrderProps {
   accessories: string[];
   physical_condition: string[];
   tests_performed: string[];
+  image_url?: string;
   createdAt: string;
 }
 

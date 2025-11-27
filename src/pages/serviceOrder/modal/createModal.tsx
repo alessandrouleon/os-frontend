@@ -1,4 +1,3 @@
-
 import {
   Box,
   Button,
@@ -39,6 +38,19 @@ const defaultValues: IFormCreateServiceOrder = {
   tests_performed: [],
 };
 
+// Opções de status disponíveis
+const statusOptions = [
+  { value: "aguardando_diagnostico", label: "Aguardando diagnóstico" },
+  { value: "diagnostico_concluido", label: "Diagnóstico concluído" },
+  { value: "aguardando_aprovacao", label: "Aguardando aprovação do cliente" },
+  { value: "aprovado", label: "Aprovado" },
+  { value: "em_reparo", label: "Em reparo" },
+  { value: "aguardando_pecas", label: "Aguardando peças" },
+  { value: "reparo_concluido", label: "Reparo concluído" },
+  { value: "pronto_para_retirada", label: "Pronto para retirada" },
+  { value: "entregue", label: "Entregue" },
+];
+
 export function CreateServiceOrderModal({
   open,
   setOpen,
@@ -53,7 +65,6 @@ export function CreateServiceOrderModal({
     tests_performed: [] as string[],
   });
 
-  // Estados para controlar o modal da câmera
   const [openPhotoModal, setOpenPhotoModal] = useState(false);
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null);
 
@@ -71,7 +82,6 @@ export function CreateServiceOrderModal({
 
   const watchServiceOrderNumber = watch("service_order_number");
 
-  // Carregar dados da OS selecionada
   useEffect(() => {
     if (watchServiceOrderNumber) {
       const osData = listOSData.service_order_checklist.equipment_types.find(
@@ -87,14 +97,12 @@ export function CreateServiceOrderModal({
           tests_performed: osData.tests_performed || [],
         });
 
-        // Preencher campos automáticos
         setValue("issue_date", new Date(osData.issue_date).getTime());
         setValue("expected_delivery_date", osData.expected_delivery_date);
         setValue("status", osData.status);
         setValue("priority", osData.priority);
         setValue("name", osData.name);
         
-        // Limpar seleções anteriores
         setValue("common_defects", []);
         setValue("accessories", []);
         setValue("physical_condition", []);
@@ -118,7 +126,6 @@ export function CreateServiceOrderModal({
     setCapturedPhoto(null);
   };
 
-  // Funções para controlar o modal da câmera
   const handleOpenPhotoModal = () => {
     setOpenPhotoModal(true);
   };
@@ -129,58 +136,51 @@ export function CreateServiceOrderModal({
 
   const handleChangePhoto = (photo: string | null) => {
     setCapturedPhoto(photo);
-    console.log("Foto capturada:", photo);
   };
+
+  function base64toBlob(base64Data: string, contentType: string = 'image/jpeg'): Blob {
+    const byteCharacters = atob(base64Data.split(',')[1]);
+    const byteNumbers = new Array(byteCharacters.length).fill(0).map((_, i) => byteCharacters.charCodeAt(i));
+    const byteArray = new Uint8Array(byteNumbers);
+    return new Blob([byteArray], { type: contentType });
+  }
 
   const onSubmit: SubmitHandler<IFormCreateServiceOrder> = async (data) => {
     setLoading(true);
     try {
-      // ========================================
-      // OPÇÃO 3: SALVAR COMO OBJETO NO MONGODB
-      // Se você quer salvar diretamente no MongoDB como objeto
-      // ========================================
-      const payload = {
-        ...data,
-        image_url: {
-          data: capturedPhoto, // String base64
-          contentType: 'image/jpeg',
-          filename: `equipment-${data.service_order_number}-${Date.now()}.jpg`,
-          uploadedAt: new Date().toISOString()
-        }
-      };
-      
-      const response = await createServiceOrderChecklist(payload as any);
+      const formData = new FormData();
+
+      if (capturedPhoto) {
+        const blob = base64toBlob(capturedPhoto, 'image/jpeg');
+        const filename = `equipment-${data.service_order_number}-${Date.now()}.jpg`;
+        formData.append('image', blob, filename);
+      }
+
+      formData.append('name', data.name);
+      formData.append('description', data.description);
+      formData.append('service_order_number', data.service_order_number);
+      formData.append('issue_date', new Date(data.issue_date).toISOString());
+      formData.append('expected_delivery_date', data.expected_delivery_date);
+      formData.append('status', data.status);
+      formData.append('priority', data.priority);
+
+      data.common_defects.forEach(d => formData.append('common_defects[]', d));
+      data.accessories.forEach(a => formData.append('accessories[]', a));
+      data.physical_condition.forEach(p => formData.append('physical_condition[]', p));
+      data.tests_performed.forEach(t => formData.append('tests_performed[]', t));
+
+      const response = await createServiceOrderChecklist(formData as any);
+
       if (response.status === 201) {
         setOpen(false);
         reset();
         setCapturedPhoto(null);
-        setAlert({
-          open: true,
-          message: "Checklist cadastrado com sucesso.",
-          type: "success",
-        });
+        setAlert({ open: true, message: "Checklist cadastrado com sucesso.", type: "success" });
       }
-      
-      // Simulação temporária
-      setTimeout(() => {
-        setOpen(false);
-        reset();
-        setCapturedPhoto(null);
-        setAlert({
-          open: true,
-          message: "Checklist cadastrado com sucesso.",
-          type: "success",
-        });
-      }, 1000);
-      
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         const { message } = error.response.data;
-        setAlert({
-          open: true,
-          message: message || "Erro interno do servidor",
-          type: "error",
-        });
+        setAlert({ open: true, message: message || "Erro interno do servidor", type: "error" });
       }
     } finally {
       setLoading(false);
@@ -196,7 +196,6 @@ export function CreateServiceOrderModal({
     >
       <FormModal onSubmit={handleSubmit(onSubmit)}>
         <Grid container spacing={2}>
-          {/* Seleção da Ordem de Serviço */}
           <Grid item xs={12}>
             <FormControl fullWidth size="small">
               <InputLabel id="service-order-label">
@@ -234,7 +233,6 @@ export function CreateServiceOrderModal({
 
           {selectedOS && (
             <>
-              {/* Informações da OS */}
               <Grid item xs={6}>
                 <TextField
                   id="name"
@@ -246,15 +244,41 @@ export function CreateServiceOrderModal({
                 />
               </Grid>
 
+              {/* STATUS AGORA É SELECIONÁVEL */}
               <Grid item xs={6}>
-                <TextField
-                  id="status"
-                  label="Status"
-                  size="small"
-                  fullWidth
-                  disabled
-                  {...register("status")}
-                />
+                <FormControl fullWidth size="small">
+                  <InputLabel id="status-label">Status</InputLabel>
+                  <Controller
+                    name="status"
+                    control={control}
+                    rules={{
+                      required: {
+                        value: true,
+                        message: "🛈 Selecione um status.",
+                      },
+                    }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        labelId="status-label"
+                        label="Status"
+                        MenuProps={MenuProps}
+                        error={!!errors?.status}
+                      >
+                        {statusOptions.map((option) => (
+                          <MenuItem key={option.value} value={option.value}>
+                            {option.label}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    )}
+                  />
+                  {errors.status && (
+                    <Typography color="error" fontSize="0.7rem" ml={1} mt={0.2}>
+                      {errors.status.message}
+                    </Typography>
+                  )}
+                </FormControl>
               </Grid>
 
               <Grid item xs={6}>
@@ -279,7 +303,6 @@ export function CreateServiceOrderModal({
                 />
               </Grid>
 
-              {/* Informações da OS */}
               <Grid item xs={12}>
                 <TextField
                   id="description"
@@ -290,7 +313,6 @@ export function CreateServiceOrderModal({
                 />
               </Grid>
 
-              {/* Defeitos Comuns */}
               <Grid item xs={12}>
                 <FormControl fullWidth size="small">
                   <InputLabel id="common-defects-label">
@@ -337,7 +359,6 @@ export function CreateServiceOrderModal({
                 </FormControl>
               </Grid>
 
-              {/* Acessórios */}
               <Grid item xs={12}>
                 <FormControl fullWidth size="small">
                   <InputLabel id="accessories-label">Acessórios</InputLabel>
@@ -382,7 +403,6 @@ export function CreateServiceOrderModal({
                 </FormControl>
               </Grid>
 
-              {/* Condição Física */}
               <Grid item xs={12}>
                 <FormControl fullWidth size="small">
                   <InputLabel id="physical-condition-label">
@@ -429,7 +449,6 @@ export function CreateServiceOrderModal({
                 </FormControl>
               </Grid>
 
-              {/* Testes Realizados */}
               {availableOptions.tests_performed.length > 0 && (
                 <Grid item xs={12}>
                   <FormControl fullWidth size="small">
@@ -466,7 +485,6 @@ export function CreateServiceOrderModal({
                 </Grid>
               )}
 
-              {/* Botão para abrir o modal da câmera */}
               <Grid item xs={12}>
                 <Button 
                   variant="outlined" 
@@ -477,7 +495,6 @@ export function CreateServiceOrderModal({
                   📷 Tirar Foto do Equipamento
                 </Button>
                 
-                {/* Preview da foto capturada */}
                 {capturedPhoto && (
                   <Box mt={2}>
                     <Typography variant="caption" color="success.main" sx={{ display: 'block', mb: 1 }}>
@@ -507,7 +524,6 @@ export function CreateServiceOrderModal({
                 )}
               </Grid>
 
-              {/* Modal da câmera */}
               <PhotoModal 
                 open={openPhotoModal}
                 handleClose={handleClosePhotoModal}
