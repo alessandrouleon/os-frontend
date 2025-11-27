@@ -20,7 +20,7 @@ import { useState } from "react";
 import type { SubmitHandler } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import FundoLogin from "../../assets/fundo-login.svg";
+import FundoLogin from "../../assets/fundo-login.png";
 import { Alert } from "../../components/alert";
 import { InitialAlertProps } from "../../components/alert/interfaces";
 import { UserToken } from "../../services/localStorage";
@@ -125,7 +125,7 @@ export function Login() {
             justifyContent: "center",
           }}
         >
-          <Box component="img" src={FundoLogin} alt="Fundo Login" />
+          <Box component="img" src={FundoLogin} alt="Fundo Login"  width={400} height={300}/>
         </Grid>
         <Grid item xs={12} md={6}>
           <Box

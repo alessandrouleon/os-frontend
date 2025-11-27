@@ -1,7 +1,7 @@
 import LogoutIcon from "@mui/icons-material/Logout";
-import MenuIcon from "@mui/icons-material/Menu";
 import MenuOpenIcon from "@mui/icons-material/MenuOpen";
-import { Button, List, ListItem, Menu } from "@mui/material";
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import { Avatar, Button, List, ListItem, Menu } from "@mui/material";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import Divider from "@mui/material/Divider";
@@ -12,13 +12,9 @@ import Typography from "@mui/material/Typography";
 import * as React from "react";
 import { signOut } from "../../contexts/Auth";
 import { UserToken } from "../../services/localStorage";
+import { COLORS } from "../../themes/colors";
 import { Content } from "./content";
 import { MenuList } from "./menuList";
-// import { getSingleRegistration } from "../../services/employees";
-// import { EmployeeProps } from "../../pages/employees/interfaces";
-import LogoALP from "../../assets/alp-software.png";
-import LogoESD from "../../assets/icon-esd.png";
-import { COLORS } from "../../themes/colors";
 import { AppBar, Drawer, DrawerHeader } from "./styles";
 
 interface AppContainerProps {
@@ -29,11 +25,9 @@ export function AppContainer({ children }: AppContainerProps) {
   const [open, setOpen] = React.useState(true);
   const theme = useTheme();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const data: string | null = UserToken.getLocalStorageToken();
+  // const data: string | null = UserToken.getLocalStorageToken();
   const username: string | null = UserToken.getLocalStorageName();
-  // const [foundUser, setFoundUser] = React.useState<EmployeeProps | undefined>(
-  //   undefined
-  // );
+
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -43,33 +37,11 @@ export function AppContainer({ children }: AppContainerProps) {
     setAnchorEl(null);
   };
 
-  const handleDrawerOpen = () => {
-    setOpen(true);
-  };
-
   const handleDrawerClose = () => {
     setOpen(false);
   };
 
-  // const handleFindUser = async () => {
-  //   try {
-  //     if (data) {
-  //       const [, payload] = data.split(".");
-  //       const decoded = JSON.parse(atob(payload));
-  //       const employee = await getSingleRegistration(decoded.employeeId);
-  //       return employee.data;
-  //     }
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
-  // React.useEffect(() => {
-  //   const fetchUser = async () => {
-  //     const employee = await handleFindUser();
-  //     setFoundUser(employee);
-  //   };
-  //   fetchUser();
-  // }, []);
+
 
   return (
     <Box sx={{ display: "flex" }}>
@@ -83,47 +55,23 @@ export function AppContainer({ children }: AppContainerProps) {
           }}
         >
           <Box display="flex" alignItems="center" gap={2}>
-            <IconButton
-              color="primary"
-              aria-label="open drawer"
-              onClick={handleDrawerOpen}
-              edge="start"
-              sx={{
-                marginRight: 0,
-                ...(open && { display: "none" }),
-              }}
-            >
-              <MenuIcon sx={{ color: COLORS.BACKGROUND_BASE }} />
-            </IconButton>
-            <img src={LogoESD} alt="Logo do ESD" style={{ width: "14%" }} />
-            <Divider
-              orientation="vertical"
-              variant="middle"
-              flexItem
-              sx={{ backgroundColor: COLORS.BACKGROUND_BASE }}
-            />
+           
+        
             <Typography
               color={COLORS.BACKGROUND_BASE}
               variant="body1"
               noWrap
               component="div"
             >
-              ESD
+              Bem-vindo, {username}
             </Typography>
           </Box>
           <div>
-            {/* <IconButton onClick={handleClick} sx={{ p: 0 }}>
-              <AvatarComponent
-                src={`${
-                  foundUser?.imageId === "" || foundUser?.imageId === undefined
-                    ? ImageDefault
-                    : foundUser?.imageId
-                } `}
-                alt="Avatar"
-                size={40}
-                isOnline={true}
-              />
-            </IconButton> */}
+            <IconButton onClick={handleClick} sx={{ p: 0 }}>
+               <Avatar sx={{ width: 40, height: 40 }}>
+                  <PersonOutlinedIcon />
+               </Avatar>
+            </IconButton>
             <Menu
               id="menu-appbar"
               anchorEl={anchorEl}
@@ -180,16 +128,15 @@ export function AppContainer({ children }: AppContainerProps) {
             width: "100%",
           }}
         >
-          <img
-            src={LogoALP}
-            alt="Logo ALP"
-            style={{
-              height: "55%",
-              display: "block",
-              margin: "auto",
-              paddingRight: "1rem",
-            }}
-          />
+          <Typography
+            color={COLORS.BACKGROUND_BASE}
+            variant="body1"
+            noWrap
+            component="div"
+            sx={{ ml: 2, flexGrow: 1 }}
+          >
+           Ordem de Serviço
+          </Typography>
           <IconButton
             color="primary"
             aria-label="open drawer"

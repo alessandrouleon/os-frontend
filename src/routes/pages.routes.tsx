@@ -1,8 +1,6 @@
-import GroupIcon from "@mui/icons-material/Group";
 import SpaceDashboardIcon from "@mui/icons-material/SpaceDashboard";
 import { Dashboards } from "../pages/dashboards/inde";
 import { ServiceOrder } from "../pages/serviceOrder";
-import { Users } from "../pages/users";
 
 
 export const APP_PAGES = [
@@ -20,12 +18,12 @@ export const APP_PAGES = [
     component: <ServiceOrder />,
     showMenu: true,
   },
-  {
-    title: "Usuários",
-    route: "/users",
-    icon: <GroupIcon />,
-    component: <Users />,
-    showMenu: true,
-  },
+  // {
+  //   title: "Usuários",
+  //   route: "/users",
+  //   icon: <GroupIcon />,
+  //   component: <Users />,
+  //   showMenu: true,
+  // },
   
 ];
